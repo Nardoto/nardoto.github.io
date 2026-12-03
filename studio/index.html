@@ -254,6 +254,7 @@
     .billing .price { font-size: clamp(18px, 1.5vw, 23px); line-height: 1; font-weight: 800; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
     .billing .price small { font-size: 12px; font-weight: 500; letter-spacing: 0; color: var(--text-secondary); }
     .billing .saving { grid-column: 2 / -1; color: var(--primary-hover); font-size: 12px; font-weight: 500; }
+    .hero-vozes { margin-top: 12px !important; color: var(--primary-hover) !important; font-weight: 600; }
     .vozes-inclusas { margin: -8px 0 16px; padding: 11px 13px; border-radius: 10px; background: rgba(232,90,42,.1); border-left: 3px solid var(--primary); }
     .vozes-inclusas strong { display: block; font-size: 14px; font-weight: 700; line-height: 1.3; }
     .vozes-inclusas p { margin-top: 4px; color: var(--text-secondary); font-size: 13px; line-height: 1.45; }
@@ -1157,6 +1158,7 @@
     <header class="hero-intro">
       <h1 id="titulo-demo"><span data-i18n="studio-chamada">Crie seu canal e publique</span><br><span class="highlight"><span data-i18n="studio-chamada-2">o primeiro vídeo no mesmo dia.</span></span></h1>
       <p data-i18n="hero-desc">Pule as semanas de preparação. O Studio já vem com as skills de IA para analisar nichos, escrever o roteiro e montar seu vídeo com narração.</p>
+      <p class="hero-vozes" data-i18n="hero-vozes">As vozes de IA já vêm na assinatura. Você não precisa assinar ElevenLabs nem outra plataforma de áudio.</p>
     </header>
     <div class="hero-layout">
       <figure class="hero-demo">
@@ -1322,8 +1324,8 @@
           <li data-i18n="inclui-comunidade">Aulas e comunidade de criadores</li>
         </ul>
         <div class="vozes-inclusas">
-          <strong data-i18n="vozes-titulo">Vozes de alta qualidade já incluídas</strong>
-          <p data-i18n="vozes-desc">Você não precisa assinar outro serviço de voz. São 2 milhões de caracteres por mês, mais de 30 horas de narração, e ainda 15 áudios por dia com as vozes Premium.</p>
+          <strong data-i18n="vozes-titulo">Vozes de IA já incluídas, sem ElevenLabs</strong>
+          <p data-i18n="vozes-desc">Você não precisa assinar ElevenLabs nem outra plataforma de áudio: o Studio já gera a narração. São 2 milhões de caracteres por mês, mais de 30 horas, e ainda 15 áudios por dia com as vozes Premium. Se quiser, também dá para conectar a sua conta do ElevenLabs ou de outra plataforma.</p>
         </div>
         <form action="https://labs.nardoto.com.br/checkout-studio.html" method="get" id="assinatura-studio">
           <input type="hidden" name="moeda" value="brl" id="moeda-assinatura">
@@ -1420,6 +1422,12 @@
 
     <div class="faq-list">
       <details class="faq-item" open>
+        <summary data-i18n="duvida-vozes">Preciso assinar ElevenLabs para ter as vozes?</summary>
+        <div class="faq-answer">
+          <p data-i18n="resposta-vozes">Não. A assinatura do Studio já inclui as vozes de IA para narrar seus vídeos: 2 milhões de caracteres por mês e 15 áudios por dia com as vozes Premium. Se você já usa o ElevenLabs ou outra plataforma de voz, pode conectar a sua conta no Studio, mas isso é opcional.</p>
+        </div>
+      </details>
+      <details class="faq-item">
         <summary data-i18n="duvida-ai">Preciso de uma assinatura de IA?</summary>
         <div class="faq-answer">
           <p data-i18n="resposta-ai">Você conecta a conta de IA que quer usar no Studio para pesquisa e roteiro. A assinatura dessa IA é separada. As vozes da narração não: já vêm na assinatura do Studio. A quantidade de vídeos que você consegue produzir depende da cota do serviço, da duração dos vídeos e da edição que escolher.</p>
@@ -1600,8 +1608,11 @@
         "economia-anual": "R$ 1.932 por ano (-18%)",
         "assinar-studio": "Assinar o Studio",
         "teste-alternativa": "Testar por 10 dias sem cartão",
-        "vozes-titulo": "Vozes de alta qualidade já incluídas",
-        "vozes-desc": "Você não precisa assinar outro serviço de voz. São 2 milhões de caracteres por mês, mais de 30 horas de narração, e ainda 15 áudios por dia com as vozes Premium.",
+        "vozes-titulo": "Vozes de IA já incluídas, sem ElevenLabs",
+        "hero-vozes": "As vozes de IA já vêm na assinatura. Você não precisa assinar ElevenLabs nem outra plataforma de áudio.",
+        "duvida-vozes": "Preciso assinar ElevenLabs para ter as vozes?",
+        "resposta-vozes": "Não. A assinatura do Studio já inclui as vozes de IA para narrar seus vídeos: 2 milhões de caracteres por mês e 15 áudios por dia com as vozes Premium. Se você já usa o ElevenLabs ou outra plataforma de voz, pode conectar a sua conta no Studio, mas isso é opcional.",
+        "vozes-desc": "Você não precisa assinar ElevenLabs nem outra plataforma de áudio: o Studio já gera a narração. São 2 milhões de caracteres por mês, mais de 30 horas, e ainda 15 áudios por dia com as vozes Premium. Se quiser, também dá para conectar a sua conta do ElevenLabs ou de outra plataforma.",
         "cap-radar": "Radar de nichos",
         "cap-canal": "Criação do canal",
         "cap-producao": "Produção do vídeo"
@@ -1712,8 +1723,11 @@
         "economia-anual": "R$ 1,932 per year (-18%)",
         "assinar-studio": "Subscribe to Studio",
         "teste-alternativa": "Try for 10 days, no card required",
-        "vozes-titulo": "High-quality voices included",
-        "vozes-desc": "No separate voice subscription needed. You get 2 million characters a month, over 30 hours of narration, plus 15 audio files a day with Premium voices.",
+        "vozes-titulo": "AI voices included, no ElevenLabs needed",
+        "hero-vozes": "AI voices come with your subscription. No need to pay for ElevenLabs or any other voice platform.",
+        "duvida-vozes": "Do I need ElevenLabs for the voices?",
+        "resposta-vozes": "No. Your Studio subscription already includes AI voices to narrate your videos: 2 million characters a month plus 15 audio files a day with Premium voices. If you already use ElevenLabs or another voice platform, you can connect your account in Studio, but it’s optional.",
+        "vozes-desc": "No need to pay for ElevenLabs or any other voice platform: Studio narrates your videos for you. You get 2 million characters a month, over 30 hours, plus 15 audio files a day with Premium voices. Prefer your own ElevenLabs or another voice account? You can connect it too.",
         "cap-radar": "Niche research",
         "cap-canal": "Channel setup",
         "cap-producao": "Video production"
