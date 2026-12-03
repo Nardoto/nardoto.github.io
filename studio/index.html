@@ -254,6 +254,9 @@
     .billing .price { font-size: clamp(18px, 1.5vw, 23px); line-height: 1; font-weight: 800; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
     .billing .price small { font-size: 12px; font-weight: 500; letter-spacing: 0; color: var(--text-secondary); }
     .billing .saving { grid-column: 2 / -1; color: var(--primary-hover); font-size: 12px; font-weight: 500; }
+    .vozes-inclusas { margin: -8px 0 16px; padding: 11px 13px; border-radius: 10px; background: rgba(232,90,42,.1); border-left: 3px solid var(--primary); }
+    .vozes-inclusas strong { display: block; font-size: 14px; font-weight: 700; line-height: 1.3; }
+    .vozes-inclusas p { margin-top: 4px; color: var(--text-secondary); font-size: 13px; line-height: 1.45; }
     .studio-plans .subscribe {
       margin-top: 16px; display: flex; justify-content: center; align-items: center; gap: 8px; font-family: inherit;
     }
@@ -1310,7 +1313,7 @@
 
 <section id="editores" class="bloco-site"><div class="sobre-editor"><div><h2><span data-i18n="editores-titulo">Finalize no Nardoto Editor ou no CapCut</span></h2><p><span data-i18n="editores-desc">O Studio prepara a montagem. No editor, você confere a narração, troca uma cena, acerta as legendas e exporta. O Nardoto Editor é grátis.</span></p><a class="acao-sec" href="https://nardoto.com.br/editor/"><span data-i18n="editores-link">Conhecer o Nardoto Editor</span></a></div><img loading="lazy" src="midia/editor.webp" alt=""></div></section>
 
-<div class="oferta-site bloco-site"><div class="oferta-intro"><h2><span data-i18n="oferta-escolha">Comece com uma pauta sua</span></h2><p><span data-i18n="oferta-desc">Teste o Studio no seu computador por 10 dias. A assinatura inclui o Studio completo, o Studio Lite e o Flow.</span></p></div>
+<div class="oferta-site bloco-site"><div class="oferta-intro"><h2><span data-i18n="oferta-escolha">Comece com uma pauta sua</span></h2><p><span data-i18n="oferta-desc">Teste o Studio no seu computador por 10 dias. A assinatura inclui o Studio completo, o Studio Lite, o Flow e as vozes para narrar seus vídeos.</span></p></div>
       <section class="studio-plans" id="planos" aria-labelledby="titulo-planos">
         <h2 id="titulo-planos" data-i18n="oferta-titulo">Assine o Studio</h2>
         <ul class="included">
@@ -1318,27 +1321,32 @@
           <li data-i18n="inclui-apps">Studio Lite e Flow incluídos</li>
           <li data-i18n="inclui-comunidade">Aulas e comunidade de criadores</li>
         </ul>
+        <div class="vozes-inclusas">
+          <strong data-i18n="vozes-titulo">Vozes de alta qualidade já incluídas</strong>
+          <p data-i18n="vozes-desc">Você não precisa assinar outro serviço de voz. São 2 milhões de caracteres por mês, mais de 30 horas de narração, e ainda 15 áudios por dia com as vozes Premium.</p>
+        </div>
         <form action="https://labs.nardoto.com.br/checkout-studio.html" method="get" id="assinatura-studio">
+          <input type="hidden" name="moeda" value="brl" id="moeda-assinatura">
           <fieldset class="billing">
             <legend class="sr-only" data-i18n="periodo-assinatura">Período da assinatura</legend>
             <label>
               <input type="radio" name="interval" value="month" checked>
               <span data-i18n="mensal">Mensal</span>
-              <strong class="price">R$ 197<small data-i18n="por-mes">/mês</small></strong>
+              <strong class="price"><span id="preco-mensal">R$ 197</span><small data-i18n="por-mes">/mês</small></strong>
             </label>
-            <label>
+            <label data-so-reais>
               <input type="radio" name="interval" value="quarter">
               <span data-i18n="trimestral">Trimestral</span>
               <strong class="price">R$ 185<small data-i18n="por-mes">/mês</small></strong>
               <small class="saving" data-i18n="economia-trimestral">R$ 555 a cada 3 meses (-6%)</small>
             </label>
-            <label>
+            <label data-so-reais>
               <input type="radio" name="interval" value="semester">
               <span data-i18n="semestral">Semestral</span>
               <strong class="price">R$ 173<small data-i18n="por-mes">/mês</small></strong>
               <small class="saving" data-i18n="economia-semestral">R$ 1.038 a cada 6 meses (-12%)</small>
             </label>
-            <label>
+            <label data-so-reais>
               <input type="radio" name="interval" value="year">
               <span data-i18n="anual">Anual</span>
               <strong class="price">R$ 161<small data-i18n="por-mes">/mês</small></strong>
@@ -1414,7 +1422,7 @@
       <details class="faq-item" open>
         <summary data-i18n="duvida-ai">Preciso de uma assinatura de IA?</summary>
         <div class="faq-answer">
-          <p data-i18n="resposta-ai">Você conecta a conta de IA que quer usar no Studio. A assinatura dessa IA é separada. A quantidade de vídeos que você consegue produzir depende da cota do serviço, da duração dos vídeos e da edição que escolher.</p>
+          <p data-i18n="resposta-ai">Você conecta a conta de IA que quer usar no Studio para pesquisa e roteiro. A assinatura dessa IA é separada. As vozes da narração não: já vêm na assinatura do Studio. A quantidade de vídeos que você consegue produzir depende da cota do serviço, da duração dos vídeos e da edição que escolher.</p>
         </div>
       </details>
 
@@ -1520,7 +1528,7 @@
         "editores-desc": "O Studio prepara a montagem. No editor, você confere a narração, troca uma cena, acerta as legendas e exporta. O Nardoto Editor é grátis.",
         "editores-link": "Conhecer o Nardoto Editor",
         "oferta-escolha": "Comece com uma pauta sua",
-        "oferta-desc": "Teste o Studio no seu computador por 10 dias. A assinatura inclui o Studio completo, o Studio Lite e o Flow.",
+        "oferta-desc": "Teste o Studio no seu computador por 10 dias. A assinatura inclui o Studio completo, o Studio Lite, o Flow e as vozes para narrar seus vídeos.",
         "assinar": "Assinar",
         "oferta-titulo": "Assine o Studio",
         "por-mes": "/mês",
@@ -1565,7 +1573,7 @@
         "faq-label": "Perguntas frequentes",
         "faq-title": "Antes de baixar",
         "duvida-ai": "Preciso de uma assinatura de IA?",
-        "resposta-ai": "Você conecta a conta de IA que quer usar no Studio. A assinatura dessa IA é separada. A quantidade de vídeos que você consegue produzir depende da cota do serviço, da duração dos vídeos e da edição que escolher.",
+        "resposta-ai": "Você conecta a conta de IA que quer usar no Studio para pesquisa e roteiro. A assinatura dessa IA é separada. As vozes da narração não: já vêm na assinatura do Studio. A quantidade de vídeos que você consegue produzir depende da cota do serviço, da duração dos vídeos e da edição que escolher.",
         "duvida-teste": "Como funciona o teste?",
         "resposta-teste": "Baixe o Studio no computador, entre na sua conta e ative o teste no aplicativo. São 10 dias sem cartão para produzir com um tema seu.",
         "duvida-aprovacao": "Posso mudar o que a IA sugere?",
@@ -1592,6 +1600,8 @@
         "economia-anual": "R$ 1.932 por ano (-18%)",
         "assinar-studio": "Assinar o Studio",
         "teste-alternativa": "Testar por 10 dias sem cartão",
+        "vozes-titulo": "Vozes de alta qualidade já incluídas",
+        "vozes-desc": "Você não precisa assinar outro serviço de voz. São 2 milhões de caracteres por mês, mais de 30 horas de narração, e ainda 15 áudios por dia com as vozes Premium.",
         "cap-radar": "Radar de nichos",
         "cap-canal": "Criação do canal",
         "cap-producao": "Produção do vídeo"
@@ -1630,7 +1640,7 @@
         "editores-desc": "Studio prepares the timeline. Review the narration, swap a scene, adjust captions and export from your editor. Nardoto Editor is free.",
         "editores-link": "Explore Nardoto Editor",
         "oferta-escolha": "Start with your own video idea",
-        "oferta-desc": "Try Studio on your computer for 10 days. A subscription includes the full Studio, Studio Lite and Flow.",
+        "oferta-desc": "Try Studio on your computer for 10 days. A subscription includes the full Studio, Studio Lite, Flow and the voices that narrate your videos.",
         "assinar": "Subscribe",
         "oferta-titulo": "Subscribe to Studio",
         "por-mes": "/mo",
@@ -1675,7 +1685,7 @@
         "faq-label": "FAQ",
         "faq-title": "Before you download",
         "duvida-ai": "Do I need an AI subscription?",
-        "resposta-ai": "Connect the AI account you want to use in Studio. Any subscription for that AI is separate. How many videos you can produce depends on your usage allowance, video length and editing choices.",
+        "resposta-ai": "Connect the AI account you want to use in Studio for research and writing. Any subscription for that AI is separate. Narration voices are not: they come with your Studio subscription. How many videos you can produce depends on your usage allowance, video length and editing choices.",
         "duvida-teste": "How does the trial work?",
         "resposta-teste": "Download Studio to your computer, sign in and activate the trial in the app. You get 10 days to try it with your own topic. No credit card required.",
         "duvida-aprovacao": "Can I change what the AI suggests?",
@@ -1702,6 +1712,8 @@
         "economia-anual": "R$ 1,932 per year (-18%)",
         "assinar-studio": "Subscribe to Studio",
         "teste-alternativa": "Try for 10 days, no card required",
+        "vozes-titulo": "High-quality voices included",
+        "vozes-desc": "No separate voice subscription needed. You get 2 million characters a month, over 30 hours of narration, plus 15 audio files a day with Premium voices.",
         "cap-radar": "Niche research",
         "cap-canal": "Channel setup",
         "cap-producao": "Video production"
@@ -1712,6 +1724,7 @@
     document.documentElement.classList.toggle('visita-mobile', Boolean(celular))
 
     let currentLang = 'pt'
+
 
     function setLang(lang) {
       currentLang = lang
@@ -1730,6 +1743,15 @@
           el.textContent = translations[lang][key]
         }
       })
+
+      // Em inglês a assinatura é em dólar e só mensal; em português segue em reais
+      const emDolar = lang === 'en'
+      document.getElementById('preco-mensal').textContent = emDolar ? '$59' : 'R$ 197'
+      document.querySelectorAll('[data-so-reais]').forEach(el => { el.style.display = emDolar ? 'none' : '' })
+      document.getElementById('moeda-assinatura').value = emDolar ? 'usd' : 'brl'
+      if (emDolar) {
+        document.querySelector('#assinatura-studio input[value="month"]').checked = true
+      }
 
       document.dispatchEvent(new Event('idioma-studio'))
       // Update page title
