@@ -22,14 +22,14 @@ const MIN = 10, MAX = 1000
 const TEXTOS = {
   pt: {
     label: 'Avaliações', titulo: 'O que diz quem usa o Studio',
-    travaTitulo: 'Somente quem tem conta no Studio pode avaliar',
-    travaTexto: 'Entre com a conta Google cadastrada no Studio. Cada conta publica uma única avaliação, com nome e foto da conta. Não dá para avaliar sem conta, em nome de outra pessoa ou votar duas vezes.',
+    travaTitulo: 'Avalie o Studio',
+    travaTexto: 'Entre com a sua conta do Studio e conte o que achou.',
     entrar: 'Entrar com Google', sair: 'Sair', suaNota: 'Sua nota', seuComentario: 'Seu comentário',
     placeholder: 'Conte como o Studio ajuda no seu canal...', publicar: 'Publicar avaliação',
     atualizar: 'Atualizar minha avaliação', excluir: 'Excluir', confirmarExcluir: 'Confirmar exclusão',
     enviando: 'Enviando...', publicada: 'Avaliação publicada. Obrigado!',
     escolhaNota: 'Escolha de 1 a 5 estrelas.', textoCurto: `Escreva pelo menos ${MIN} caracteres.`,
-    semCadastro: 'Esta conta Google ainda não tem cadastro no Studio. Para avaliar, instale o Studio e entre com esta mesma conta.',
+    semCadastro: 'Para avaliar, use a mesma conta Google que você usa no Studio.',
     baixar: 'Baixar o Studio', erro: 'Não foi possível concluir. Tente de novo.',
     erroLogin: 'Não foi possível entrar com o Google.', vazio: 'Ainda não há avaliações. Seja a primeira pessoa a avaliar.',
     carregando: 'Carregando avaliações...', verificado: 'Conta verificada',
@@ -37,14 +37,14 @@ const TEXTOS = {
   },
   en: {
     label: 'Reviews', titulo: 'What Studio users say',
-    travaTitulo: 'Only Studio account holders can leave a review',
-    travaTexto: 'Sign in with the Google account registered in Studio. Each account posts a single review, showing its name and photo. You can’t review without an account, on someone else’s behalf or twice.',
+    travaTitulo: 'Rate Studio',
+    travaTexto: 'Sign in with your Studio account and tell us what you think.',
     entrar: 'Sign in with Google', sair: 'Sign out', suaNota: 'Your rating', seuComentario: 'Your review',
     placeholder: 'Tell us how Studio helps your channel...', publicar: 'Post review',
     atualizar: 'Update my review', excluir: 'Delete', confirmarExcluir: 'Confirm delete',
     enviando: 'Sending...', publicada: 'Review posted. Thank you!',
     escolhaNota: 'Choose 1 to 5 stars.', textoCurto: `Write at least ${MIN} characters.`,
-    semCadastro: 'This Google account isn’t registered in Studio yet. To leave a review, install Studio and sign in with this same account.',
+    semCadastro: 'To leave a review, use the same Google account you use in Studio.',
     baixar: 'Download Studio', erro: 'Something went wrong. Please try again.',
     erroLogin: 'Couldn’t sign in with Google.', vazio: 'No reviews yet. Be the first to leave one.',
     carregando: 'Loading reviews...', verificado: 'Verified account',
@@ -120,6 +120,7 @@ function renderLista () {
   $('av-media').textContent = total ? media.toFixed(1).replace('.', idioma() === 'pt' ? ',' : '.') : '-'
   $('av-media-estrelas').innerHTML = estrelas(Math.round(media))
   $('av-total').textContent = t('total')(total)
+  $('av-media').parentElement.style.display = total ? '' : 'none'
   if (!total) { lista.innerHTML = `<p class="av-vazio">${esc(t('vazio'))}</p>`; return }
   lista.innerHTML = avaliacoes.map(a => `
     <article class="av-item">
