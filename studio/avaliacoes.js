@@ -26,7 +26,7 @@ const TEXTOS = {
     travaTexto: 'Entre com a sua conta do Studio e conte o que achou.',
     entrar: 'Entrar com Google', sair: 'Sair', suaNota: 'Sua nota', seuComentario: 'Seu comentário',
     placeholder: 'Conte como o Studio ajuda no seu canal...', publicar: 'Publicar avaliação',
-    atualizar: 'Atualizar minha avaliação', excluir: 'Excluir', confirmarExcluir: 'Confirmar exclusão',
+    atualizar: 'Salvar alterações', excluir: 'Excluir', editar: 'Editar avaliação', cancelar: 'Cancelar', confirmarExcluir: 'Confirmar exclusão',
     enviando: 'Enviando...', publicada: 'Avaliação publicada. Obrigado!',
     escolhaNota: 'Escolha de 1 a 5 estrelas.', textoCurto: `Escreva pelo menos ${MIN} caracteres.`,
     semCadastro: 'Para avaliar, use a mesma conta Google que você usa no Studio.',
@@ -41,7 +41,7 @@ const TEXTOS = {
     travaTexto: 'Sign in with your Studio account and tell us what you think.',
     entrar: 'Sign in with Google', sair: 'Sign out', suaNota: 'Your rating', seuComentario: 'Your review',
     placeholder: 'Tell us how Studio helps your channel...', publicar: 'Post review',
-    atualizar: 'Update my review', excluir: 'Delete', confirmarExcluir: 'Confirm delete',
+    atualizar: 'Save changes', excluir: 'Delete', editar: 'Edit review', cancelar: 'Cancel', confirmarExcluir: 'Confirm delete',
     enviando: 'Sending...', publicada: 'Review posted. Thank you!',
     escolhaNota: 'Choose 1 to 5 stars.', textoCurto: `Write at least ${MIN} characters.`,
     semCadastro: 'To leave a review, use the same Google account you use in Studio.',
@@ -56,7 +56,7 @@ const t = chave => TEXTOS[idioma()][chave]
 
 const $ = id => document.getElementById(id)
 const raiz = $('avaliacoes')
-let usuario = null, cadastrado = false, minha = null, nota = 0, avaliacoes = null, confirmando = false
+let usuario = null, cadastrado = false, minha = null, nota = 0, avaliacoes = null, confirmando = false, editando = false
 
 function esc (s) {
   const d = document.createElement('div')
@@ -99,7 +99,10 @@ function renderConta () {
       <button class="av-btn-sair" type="button" id="av-sair">${esc(t('sair'))}</button></div>`
     $('av-sair').onclick = () => signOut(auth)
   }
-  $('av-form').hidden = !(usuario && cadastrado)
+  // Quem já avaliou vê só a própria avaliação (com "Editar"); o quadro e o formulário somem.
+  const jaAvaliou = Boolean(usuario && minha)
+  raiz.querySelector('.av-trava').style.display = jaAvaliou ? 'none' : ''
+  $('av-form').hidden = !(usuario && cadastrado && (!minha || editando))
   $('av-sem-cadastro').hidden = !(usuario && !cadastrado)
   renderForm()
 }
@@ -122,16 +125,31 @@ function renderLista () {
   $('av-total').textContent = t('total')(total)
   $('av-media').parentElement.style.display = total ? '' : 'none'
   if (!total) { lista.innerHTML = `<p class="av-vazio">${esc(t('vazio'))}</p>`; return }
-  lista.innerHTML = avaliacoes.map(a => `
-    <article class="av-item">
+  const meuId = usuario && minha ? usuario.uid : null
+  const ordem = meuId ? [...avaliacoes].sort((x, y) => (y.id === meuId) - (x.id === meuId)) : avaliacoes
+  lista.innerHTML = ordem.map(a => `
+    <article class="av-item${a.id === meuId ? ' av-minha' : ''}">
       <div class="av-item-topo">${avatar(a.foto, a.nome)}
         <div><div class="av-item-nome">${esc(a.nome)}</div>
         <div class="av-item-meta"><span class="av-estrelas" aria-label="${a.nota}/5">${estrelas(a.nota)}</span>
         <span>${esc(dataCurta(a.atualizadoEm))}</span></div></div>
       </div>
       <p>${esc(a.texto)}</p>
-      <div class="av-item-meta" style="margin-top:10px"><span class="av-selo">${esc(t('verificado'))}</span></div>
+      <div class="av-item-meta" style="margin-top:10px"><span class="av-selo">${esc(t('verificado'))}</span>
+        ${a.id === meuId ? `<button type="button" class="av-editar" id="av-editar">${esc(t(editando ? 'cancelar' : 'editar'))}</button>` : ''}</div>
     </article>`).join('')
+  if (meuId) $('av-editar').onclick = alternarEdicao
+}
+
+function alternarEdicao () {
+  editando = !editando
+  confirmando = false
+  nota = minha.nota
+  $('av-texto').value = minha.texto || ''
+  mensagem('')
+  renderConta()
+  renderLista()
+  if (editando) $('av-form').scrollIntoView({ behavior: 'smooth', block: 'center' })
 }
 
 async function carregar () {
@@ -171,14 +189,14 @@ async function publicar () {
     dados.criadoEm = minha?.criadoEm ?? serverTimestamp()
     await setDoc(doc(db, COLECAO, usuario.uid), dados)
     minha = (await getDoc(doc(db, COLECAO, usuario.uid))).data()
-    mensagem(t('publicada'))
+    editando = false
     await carregar()
   } catch (e) {
     console.error('[avaliacoes] gravação', e)
     mensagem(t('erro'), true)
   }
   botao.disabled = false
-  renderForm()
+  renderConta()
 }
 
 async function excluir () {
@@ -186,14 +204,14 @@ async function excluir () {
   confirmando = false
   try {
     await deleteDoc(doc(db, COLECAO, usuario.uid))
-    minha = null; nota = 0; $('av-texto').value = ''
+    minha = null; nota = 0; editando = false; $('av-texto').value = ''
     mensagem('')
     await carregar()
   } catch (e) {
     console.error('[avaliacoes] exclusão', e)
     mensagem(t('erro'), true)
   }
-  renderForm()
+  renderConta()
 }
 
 $('av-escolha').addEventListener('click', e => {
@@ -207,7 +225,7 @@ $('av-publicar').addEventListener('click', publicar)
 $('av-excluir').addEventListener('click', excluir)
 
 onAuthStateChanged(auth, async user => {
-  usuario = user; cadastrado = false; minha = null; nota = 0; confirmando = false
+  usuario = user; cadastrado = false; minha = null; nota = 0; confirmando = false; editando = false
   $('av-texto').value = ''
   mensagem('')
   if (user) {
@@ -227,6 +245,7 @@ onAuthStateChanged(auth, async user => {
     }
   }
   renderConta()
+  renderLista()
 })
 
 // A página troca de idioma por setLang (index.html); refaz os textos desta seção junto.
