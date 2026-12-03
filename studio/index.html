@@ -180,7 +180,7 @@
       background: var(--bg-card);
       box-shadow: 0 0 0 1px var(--border), 0 12px 40px rgba(0,0,0,.3);
     }
-    .hero-player a, .hero-player iframe, .hero-player video, .hero-player img { display: block; width: 100%; height: 100%; border: 0; }
+    .hero-player a, .hero-player iframe, .hero-player img { display: block; width: 100%; height: 100%; border: 0; }
     .hero-player a { display: grid; place-items: center; }
     .hero-player img, .demo-play { grid-area: 1 / 1; }
     .hero-player img { object-fit: cover; }
@@ -1172,7 +1172,7 @@
         <figcaption>
           <div class="demo-meta">
           <span data-i18n="demo-tempo">Demonstração · 3 min 20 s</span>
-          <a href="https://youtu.be/3oceS0ZOlnE" data-i18n="hero-video-link" data-so-reais>Assistir no YouTube</a>
+          <a href="https://youtu.be/3oceS0ZOlnE" data-i18n="hero-video-link" id="demo-youtube">Assistir no YouTube</a>
           </div>
           <ol class="chapters">
             <li><a href="https://youtu.be/3oceS0ZOlnE?t=22" data-inicio="22" data-inicio-en="23"><time datetime="PT22S">00:22</time><span data-i18n="cap-radar">Radar de nichos</span></a></li>
@@ -1724,6 +1724,9 @@
     document.documentElement.classList.toggle('visita-mobile', Boolean(celular))
 
     let currentLang = 'pt'
+    // Demonstração no YouTube: edição em português e em inglês
+    const DEMO_PT = '3oceS0ZOlnE'
+    const DEMO_EN = 'UhUm_dSgyIU'
 
 
     function setLang(lang) {
@@ -1754,9 +1757,13 @@
       }
 
       // Demonstração: em inglês toca a edição em inglês (arquivo do site), com a capa e os capítulos dela
+      const idDemo = emDolar ? DEMO_EN : DEMO_PT
       document.querySelector('#abrir-demo img').src = emDolar ? 'midia/demo-en-capa.webp' : 'demo-canal-em-um-dia.webp'
+      document.getElementById('abrir-demo').href = 'https://youtu.be/' + idDemo
+      document.getElementById('demo-youtube').href = 'https://youtu.be/' + idDemo
       document.querySelectorAll('.chapters a[data-inicio]').forEach(a => {
         const s = Number(emDolar ? a.dataset.inicioEn : a.dataset.inicio)
+        a.href = 'https://youtu.be/' + idDemo + '?t=' + s
         const t = a.querySelector('time')
         t.textContent = String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0')
         t.setAttribute('datetime', 'PT' + Math.floor(s / 60) + 'M' + (s % 60) + 'S')
@@ -1773,27 +1780,14 @@
       const link = event.target.closest('a')
       if (!link || !(link.id === 'abrir-demo' || link.hasAttribute('data-inicio'))) return
       if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return
-      if (currentLang === 'en') {
-        event.preventDefault()
-        const video = document.createElement('video')
-        video.src = 'midia/demo-en.mp4'
-        video.controls = true
-        video.autoplay = true
-        video.playsInline = true
-        video.title = 'Nardoto Studio demo'
-        if (link.dataset.inicioEn) video.currentTime = Number(link.dataset.inicioEn)
-        this.querySelector('.hero-player').replaceChildren(video)
-        video.focus({ preventScroll: true })
-        return
-      }
       if (location.protocol === 'file:') { link.target = '_blank'; link.rel = 'noopener'; return }
       event.preventDefault()
       const player = document.getElementById('player-demo').content.firstElementChild.cloneNode(true)
-      if (link.dataset.inicio) {
-        const destino = new URL(player.src)
-        destino.searchParams.set('start', link.dataset.inicio)
-        player.src = destino.href
-      }
+      const destino = new URL(player.src)
+      if (currentLang === 'en') destino.pathname = '/embed/' + DEMO_EN
+      const inicio = currentLang === 'en' ? link.dataset.inicioEn : link.dataset.inicio
+      if (inicio) destino.searchParams.set('start', inicio)
+      player.src = destino.href
       this.querySelector('.hero-player').replaceChildren(player)
       player.focus({ preventScroll: true })
     })
