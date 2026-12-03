@@ -17,6 +17,9 @@ const app = initializeApp({
 const auth = getAuth(app)
 const db = getFirestore(app)
 const COLECAO = 'studio-avaliacoes'
+// Tradução pt/en gerada no servidor a cada publicação (nardoto-firebase/functions/avaliacoes-traducao.js).
+const TRADUCOES = 'studio-avaliacoes-traducoes'
+let traducoes = new Map()
 const MIN = 10, MAX = 1000
 
 const TEXTOS = {
@@ -74,6 +77,12 @@ function avatar (foto, nome) {
 function dataCurta (ts) {
   if (!ts?.toDate) return ''
   return ts.toDate().toLocaleDateString(idioma() === 'pt' ? 'pt-BR' : 'en-US', { day: '2-digit', month: 'short', year: 'numeric' })
+}
+// Mostra a tradução do idioma da página; se ainda não houver (ou for de um texto antigo), o original.
+function textoNoIdioma (a) {
+  const tr = traducoes.get(a.id)
+  const traduzido = tr && tr.fonte === a.texto ? tr[idioma()] : ''
+  return typeof traduzido === 'string' && traduzido ? traduzido : a.texto
 }
 function mensagem (texto, erro = false) {
   const el = $('av-msg')
@@ -133,7 +142,7 @@ function renderLista () {
         <div class="av-item-meta"><span class="av-estrelas" aria-label="${a.nota}/5">${estrelas(a.nota)}</span>
         <span>${esc(dataCurta(a.atualizadoEm))}</span></div></div>
       </div>
-      <p>${esc(a.texto)}</p>
+      <p>${esc(textoNoIdioma(a))}</p>
       <div class="av-item-meta" style="margin-top:10px"><span class="av-selo">${esc(t('verificado'))}</span>
         ${minhaCard ? `<button type="button" class="av-editar" id="av-editar">${esc(t(editando ? 'cancelar' : 'editar'))}</button>` : ''}</div>
     </article>`
@@ -164,7 +173,11 @@ function alternarEdicao () {
 
 async function carregar () {
   try {
-    const snap = await getDocs(query(collection(db, COLECAO), orderBy('atualizadoEm', 'desc'), limit(300)))
+    const [snap, trad] = await Promise.all([
+      getDocs(query(collection(db, COLECAO), orderBy('atualizadoEm', 'desc'), limit(300))),
+      getDocs(collection(db, TRADUCOES)).catch(() => null)
+    ])
+    traducoes = new Map((trad?.docs || []).map(d => [d.id, d.data()]))
     avaliacoes = snap.docs.map(d => ({ id: d.id, ...d.data() }))
       .filter(a => Number.isInteger(a.nota) && a.nota >= 1 && a.nota <= 5)
   } catch (e) {
@@ -201,6 +214,7 @@ async function publicar () {
     minha = (await getDoc(doc(db, COLECAO, usuario.uid))).data()
     editando = false
     await carregar()
+    setTimeout(carregar, 10000) // a tradução chega do servidor alguns segundos depois
   } catch (e) {
     console.error('[avaliacoes] gravação', e)
     mensagem(t('erro'), true)
