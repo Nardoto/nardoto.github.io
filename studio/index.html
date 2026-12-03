@@ -180,7 +180,7 @@
       background: var(--bg-card);
       box-shadow: 0 0 0 1px var(--border), 0 12px 40px rgba(0,0,0,.3);
     }
-    .hero-player a, .hero-player iframe, .hero-player img { display: block; width: 100%; height: 100%; border: 0; }
+    .hero-player a, .hero-player iframe, .hero-player video, .hero-player img { display: block; width: 100%; height: 100%; border: 0; }
     .hero-player a { display: grid; place-items: center; }
     .hero-player img, .demo-play { grid-area: 1 / 1; }
     .hero-player img { object-fit: cover; }
@@ -1172,12 +1172,12 @@
         <figcaption>
           <div class="demo-meta">
           <span data-i18n="demo-tempo">Demonstração · 3 min 20 s</span>
-          <a href="https://youtu.be/3oceS0ZOlnE" data-i18n="hero-video-link">Assistir no YouTube</a>
+          <a href="https://youtu.be/3oceS0ZOlnE" data-i18n="hero-video-link" data-so-reais>Assistir no YouTube</a>
           </div>
           <ol class="chapters">
-            <li><a href="https://youtu.be/3oceS0ZOlnE?t=22" data-inicio="22"><time datetime="PT22S">00:22</time><span data-i18n="cap-radar">Radar de nichos</span></a></li>
-            <li><a href="https://youtu.be/3oceS0ZOlnE?t=101" data-inicio="101"><time datetime="PT1M41S">01:41</time><span data-i18n="cap-canal">Criação do canal</span></a></li>
-            <li><a href="https://youtu.be/3oceS0ZOlnE?t=145" data-inicio="145"><time datetime="PT2M25S">02:25</time><span data-i18n="cap-producao">Produção do vídeo</span></a></li>
+            <li><a href="https://youtu.be/3oceS0ZOlnE?t=22" data-inicio="22" data-inicio-en="23"><time datetime="PT22S">00:22</time><span data-i18n="cap-radar">Radar de nichos</span></a></li>
+            <li><a href="https://youtu.be/3oceS0ZOlnE?t=101" data-inicio="101" data-inicio-en="102"><time datetime="PT1M41S">01:41</time><span data-i18n="cap-canal">Criação do canal</span></a></li>
+            <li><a href="https://youtu.be/3oceS0ZOlnE?t=145" data-inicio="145" data-inicio-en="146"><time datetime="PT2M25S">02:25</time><span data-i18n="cap-producao">Produção do vídeo</span></a></li>
           </ol>
         </figcaption>
         <template id="player-demo">
@@ -1753,6 +1753,15 @@
         document.querySelector('#assinatura-studio input[value="month"]').checked = true
       }
 
+      // Demonstração: em inglês toca a edição em inglês (arquivo do site), com a capa e os capítulos dela
+      document.querySelector('#abrir-demo img').src = emDolar ? 'midia/demo-en-capa.webp' : 'demo-canal-em-um-dia.webp'
+      document.querySelectorAll('.chapters a[data-inicio]').forEach(a => {
+        const s = Number(emDolar ? a.dataset.inicioEn : a.dataset.inicio)
+        const t = a.querySelector('time')
+        t.textContent = String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0')
+        t.setAttribute('datetime', 'PT' + Math.floor(s / 60) + 'M' + (s % 60) + 'S')
+      })
+
       document.dispatchEvent(new Event('idioma-studio'))
       // Update page title
       document.title = lang === 'pt'
@@ -1764,6 +1773,19 @@
       const link = event.target.closest('a')
       if (!link || !(link.id === 'abrir-demo' || link.hasAttribute('data-inicio'))) return
       if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return
+      if (currentLang === 'en') {
+        event.preventDefault()
+        const video = document.createElement('video')
+        video.src = 'midia/demo-en.mp4'
+        video.controls = true
+        video.autoplay = true
+        video.playsInline = true
+        video.title = 'Nardoto Studio demo'
+        if (link.dataset.inicioEn) video.currentTime = Number(link.dataset.inicioEn)
+        this.querySelector('.hero-player').replaceChildren(video)
+        video.focus({ preventScroll: true })
+        return
+      }
       if (location.protocol === 'file:') { link.target = '_blank'; link.rel = 'noopener'; return }
       event.preventDefault()
       const player = document.getElementById('player-demo').content.firstElementChild.cloneNode(true)
