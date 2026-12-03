@@ -1791,7 +1791,9 @@
     }
 
     // ── Detect browser language ──
-    const browserLang = navigator.language?.startsWith('pt') ? 'pt' : 'en'
+    // ?lang=en ou ?lang=pt força o idioma (link de afiliado em dólar); senão, segue o navegador
+    const langDaUrl = new URLSearchParams(location.search).get('lang')
+    const browserLang = ['pt', 'en'].includes(langDaUrl) ? langDaUrl : (navigator.language?.startsWith('pt') ? 'pt' : 'en')
     setLang(browserLang)
 
   </script>
