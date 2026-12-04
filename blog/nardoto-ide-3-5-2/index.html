@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="UTF-8">
+<script>if(!/^(localhost|127.0.0.1)$/.test(location.hostname)){var g=document.createElement('script');g.async=true;g.src='https://www.googletagmanager.com/gtag/js?id=G-WSY9CWHH19';document.head.appendChild(g);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config','G-WSY9CWHH19')}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nardoto IDE 3.5.2: modelos da sua chave e terminal solto | Blog do Nardoto Studio</title><meta name="description" content="A versão 3.5.2 do Nardoto IDE mostra no Mark-I os modelos da sua chave de API e deixa o terminal inteiro ir para uma janela própria, com todas as abas.">
+<link rel="canonical" href="https://nardoto.com.br/blog/nardoto-ide-3-5-2/"><meta property="og:type" content="article"><meta property="og:url" content="https://nardoto.com.br/blog/nardoto-ide-3-5-2/">
+<meta property="og:title" content="Nardoto IDE 3.5.2: modelos da sua chave e terminal solto | Blog do Nardoto Studio"><meta property="og:description" content="A versão 3.5.2 do Nardoto IDE mostra no Mark-I os modelos da sua chave de API e deixa o terminal inteiro ir para uma janela própria, com todas as abas."><meta property="og:image" content="https://nardoto.com.br/blog/nardoto-ide-3-5-2/capa.jpg">
+<link rel="icon" type="image/png" href="/favicon.png"><meta name="theme-color" content="#E85A2A">
+<link rel="alternate" type="application/rss+xml" title="Blog do Nardoto" href="/blog/feed.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/blog/blog.css"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Nardoto IDE 3.5.2: modelos da sua chave e terminal solto","description":"A versão 3.5.2 do Nardoto IDE mostra no Mark-I os modelos da sua chave de API e deixa o terminal inteiro ir para uma janela própria, com todas as abas.","datePublished":"2026-12-04","author":{"@type":"Person","name":"Tharcisio Nardoto"},"mainEntityOfPage":"https://nardoto.com.br/blog/nardoto-ide-3-5-2/"}</script></head><body>
+<header class="topo"><div class="wrap"><a class="marca" href="/"><img src="/favicon.png" alt="">Nardoto</a>
+<nav class="nav"><a href="/">Apps</a><a href="/studio/">Studio</a><a href="/blog/" class="on">Blog</a></nav></div></header>
+<main><article><div class="wrap"><div class="cab"><a class="eyebrow" href="/blog/">Blog / Diário de construção</a>
+<h1>Nardoto IDE 3.5.2: modelos da sua chave e terminal solto</h1><p class="lead">A versão 3.5.2 do Nardoto IDE mostra no Mark-I os modelos da sua chave de API e deixa o terminal inteiro ir para uma janela própria, com todas as abas.</p>
+<div class="meta">Tharcisio Nardoto · 04 dez. 2026 · 5 min de leitura</div>
+<div class="tags"><a class="tag" href="/blog/tags/electron/">electron</a><a class="tag" href="/blog/tags/ia/">ia</a><a class="tag" href="/blog/tags/workflow/">workflow</a></div></div>
+<img class="capa" src="/blog/nardoto-ide-3-5-2/capa.jpg" alt="" width="1200" height="630">
+<div class="corpo-post"><nav class="toc"><strong>Neste artigo</strong><a href="#por-que-o-seletor-do-mark-i-mostrava-so-automatico">Por que o seletor do Mark-I mostrava só &quot;Automático&quot;</a><a href="#um-teste-que-so-falhava-no-windows">Um teste que só falhava no Windows</a><a href="#o-terminal-inteiro-numa-janela-propria">O terminal inteiro numa janela própria</a><a href="#o-que-mais-entrou">O que mais entrou</a></nav>
+<div class="prose"><p>Quem cadastrava a própria chave de API no Mark-I via, no terminal, uma lista completa de modelos ao digitar <code>/model</code>. No chat do Nardoto IDE, a mesma conta mostrava uma única opção: Automático. A versão 3.5.2 resolve isso e traz uma segunda novidade pedida há tempo: o terminal inteiro, com todas as abas, pode sair do IDE e virar uma janela própria, como um PowerShell solto na área de trabalho.</p>
+<p>Antes de seguir, três termos que aparecem no texto:</p>
+<ul>
+<li><strong>ACP</strong> é o protocolo que o IDE usa para conversar com o Mark-I. Cada conversa do chat é uma sessão aberta por ele.</li>
+<li><strong>PTY</strong> é o terminal de verdade que roda por baixo de cada aba. É ele que mantém o PowerShell vivo.</li>
+<li><strong>Scrollback</strong> é o histórico de texto que já passou pela tela do terminal.</li>
+</ul>
+<h2 id="por-que-o-seletor-do-mark-i-mostrava-so-automatico">Por que o seletor do Mark-I mostrava só &quot;Automático&quot;</h2>
+<p>O IDE montava a lista de modelos no momento em que a conversa abria, porque era aí que as versões anteriores do Mark-I a enviavam. A versão 4.30.1 parou de enviar nesse momento. Ela aceitava a troca de modelo quando o IDE pedia, mas não dizia quais modelos existiam. Sem lista, o seletor ficava com a entrada fixa.</p>
+<p>A primeira correção foi não depender só da abertura da conversa. O Mark-I tem um comando que lista os modelos liberados na conta, <code>wmark --list-models --machine</code>, e devolve um texto estruturado. Quando a conversa não traz a lista, o IDE pergunta direto a esse comando. Na conta usada no teste, ele devolveu 8 modelos, de dois provedores.</p>
+<p>No mesmo dia, antes de a versão sair, o mantenedor do Mark-I enviou ao repositório do IDE um seletor completo. Ele separa a escolha em dois blocos: <strong>Dinâmico</strong>, em que você escolhe o provedor e o Mark-I decide o modelo de cada tarefa (leitura barata, escrita, planejamento), e <strong>Estático</strong>, em que um modelo fixo faz tudo. O Mark-I atualizado também voltou a enviar a lista na abertura da conversa.</p>
+<figure><a href="seletor.png" target="_blank" rel="noopener"><img src="seletor.png" alt="Seletor do Mark-I no chat do IDE, com os blocos Dinâmico e Estático" loading="lazy"></a><figcaption>Figura 1. O seletor depois da primeira resposta: provedores no bloco Dinâmico, com as tarefas abaixo, e os modelos fixos no Estático.</figcaption></figure><p>As duas mudanças mexiam no mesmo arquivo e o Git acusou conflito ao juntar. A versão publicada fica com o seletor do mantenedor em tudo e guarda a consulta ao comando como reserva: se um Mark-I futuro deixar de mandar a lista, o seletor continua mostrando os modelos da conta. Se o comando também sumir, a tela volta ao Automático, e o chat continua funcionando.</p>
+<h2 id="um-teste-que-so-falhava-no-windows">Um teste que só falhava no Windows</h2>
+<p>Junto com o seletor vieram testes que conversam com uma cópia simulada do Mark-I. Seis deles falharam aqui com a mensagem de arquivo não encontrado, num caminho que começava com <code>C:\C:\</code>. O teste montava o caminho a partir do endereço do próprio arquivo, e no Windows esse endereço vem como <code>/C:/...</code>. Juntado com outra pasta, o disco aparecia duas vezes.</p>
+<p>A correção foi uma linha: trocar a leitura direta do endereço pela função do Node que converte endereço de arquivo em caminho do sistema (<code>fileURLToPath</code>). Os testes foram escritos fora do Windows, e é por isso que a regra deste projeto manda rodar a suíte inteira antes de cada versão, não só os testes do que mudou.</p>
+<table>
+<thead>
+<tr>
+<th>Medida</th>
+<th>Resultado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Arquivos de teste na suíte</td>
+<td>341</td>
+</tr>
+<tr>
+<td>Testes que passaram</td>
+<td>2.832</td>
+</tr>
+<tr>
+<td>Testes que falharam antes da correção do caminho</td>
+<td>6</td>
+</tr>
+<tr>
+<td>Testes do Mark-I depois da correção</td>
+<td>65 passaram</td>
+</tr>
+</tbody>
+</table>
+<h2 id="o-terminal-inteiro-numa-janela-propria">O terminal inteiro numa janela própria</h2>
+<p>Desde versões anteriores, dava para destacar uma aba de terminal por vez, com o botão direito na aba ou arrastando-a para fora. Quem trabalha com três ou quatro terminais (um servidor rodando, um Claude, um PowerShell livre) precisava fazer isso aba por aba, e a janela destacada não tinha o botão de abrir aba nova.</p>
+<p>Agora a barra do terminal tem o botão <strong>Destacar terminal em janela própria</strong>. Ao clicar, cada aba passa por três passos: o IDE pede ao processo principal que segure a saída daquele terminal, guarda o scrollback e abre a janela nova, que adota os terminais vivos. Nada é reiniciado. Um comando que estava rodando continua rodando, e o texto que estava na tela vai junto.</p>
+<figure><a href="terminal-destacado.png" target="_blank" rel="noopener"><img src="terminal-destacado.png" alt="Janela própria do terminal com três abas e o botão Reanexar" loading="lazy"></a><figcaption>Figura 2. O painel destacado é o mesmo terminal do IDE: abas, botão de nova aba, escolha de CLI e o botão Reanexar no título.</figcaption></figure><p>O botão <strong>Reanexar</strong> devolve todas as abas ao IDE, com o que estava escrito. Fechar a janela no X encerra os terminais dela, como fechar um PowerShell. No ensaio feito no instalador final, três abas saíram, um comando rodou na janela destacada e as três voltaram com a saída do comando.</p>
+<figure><a href="reanexado.png" target="_blank" rel="noopener"><img src="reanexado.png" alt="As três abas de volta ao IDE, com o comando executado na janela destacada" loading="lazy"></a><figcaption>Figura 3. Depois do Reanexar, as abas voltam à barra do terminal com o histórico intacto.</figcaption></figure><p>Uma limitação ficou de fora de propósito: recarregar a janela destacada com Ctrl+R perde as abas dela. É um gesto raro, e tratá-lo exigiria guardar no processo principal a lista de abas criadas dentro da janela destacada.</p>
+<h2 id="o-que-mais-entrou">O que mais entrou</h2>
+<p>A versão também leva trabalho feito em outras sessões depois da 3.5.1:</p>
+<ul>
+<li>A janela de <strong>uso</strong> do chat ganhou a linha da API, com uma estimativa local do que as chamadas gastaram e a consulta aos custos oficiais da OpenAI.</li>
+<li>Mandar mensagem enquanto o <strong>Antigravity</strong> responde faz ele parar o passo em andamento e ler a mensagem na hora, em vez de esperar o fim do turno.</li>
+<li>Com várias janelas abertas, a <strong>prévia</strong> e o <strong>navegador</strong> abrem na janela do projeto que pediu, nunca na que está em foco.</li>
+</ul>
+<p>No total, a 3.5.2 tem dois commits sobre a 3.5.1, com 64 arquivos alterados. A história anterior da integração com o Mark-I está no <a href="/blog/mark-i-integracao-ajustes/">post sobre os ajustes do Mark-I</a>.</p>
+<p>O <a href="https://github.com/LoopLess-nardoto/nardoto-ide-releases/releases/download/v3.5.2/NardotoIDE-Setup.exe" target="_blank" rel="noopener">instalador do Nardoto IDE para Windows</a> está na <a href="https://github.com/LoopLess-nardoto/nardoto-ide-releases/releases/tag/v3.5.2" target="_blank" rel="noopener">página da versão 3.5.2</a>. Quem já usa o IDE recebe a atualização sozinho.</p>
+<p class="assina">Escrito por Tharcisio Nardoto, engenheiro civil e criador do <a href="/studio/">Nardoto Studio</a>.</p></div></div></div></article>
+<section class="relacionados"><div class="wrap"><h2>Continue a leitura.</h2><div class="grid" style="padding-bottom:0"><a class="card" href="/blog/nardoto-ide-3-3-chat-xp/"><img src="/blog/nardoto-ide-3-3-chat-xp/capa.svg" alt="" loading="lazy" width="1200" height="630">
+<div class="corpo"><span class="meta">25 nov. 2026 · 4 min de leitura</span><h2>Nardoto IDE 3.3: o chat do MSN e as conversas em mosaico</h2><p>A versão 3.3 do Nardoto IDE traz o visual do MSN ao chat, janelas de configuração do Windows XP e uma faixa para recuperar conversas minimizadas no mosaico.</p><span class="ler">Ler artigo &rarr;</span></div></a><a class="card" href="/blog/nardoto-ide-3-0/"><img src="/blog/nardoto-ide-3-0/capa.jpg" alt="" loading="lazy" width="1200" height="630">
+<div class="corpo"><span class="meta">20 nov. 2026 · 5 min de leitura</span><h2>Nardoto IDE 3.0: vidro, temas clássicos e um chat que descansa</h2><p>A versão 3.0 do Nardoto IDE traz o tema Liquid Glass, os temas Windows XP e 2000, seis sons de fim de tarefa e uma conversa mais fácil de ler no dia a dia.</p><span class="ler">Ler artigo &rarr;</span></div></a><a class="card" href="/blog/mark-i-integracao-ajustes/"><img src="/blog/mark-i-integracao-ajustes/capa.jpg" alt="" loading="lazy" width="1200" height="630">
+<div class="corpo"><span class="meta">07 nov. 2026 · 5 min de leitura</span><h2>Mark-I: uma IA mais próxima do Studio</h2><p>O Mark-I está chegando ao Nardoto Studio em um pacote adicional, com a proposta de simplificar o uso da IA e ajudar na produção dos seus vídeos.</p><span class="ler">Ler artigo &rarr;</span></div></a></div></div></section></main>
+<footer><div class="wrap"><span>Blog do Nardoto Studio. Escrito por Tharcisio Nardoto.</span><span><a href="/">nardoto.com.br</a> · <a href="/blog/feed.xml">RSS</a></span></div></footer>
+</body></html>
