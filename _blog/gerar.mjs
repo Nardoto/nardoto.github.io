@@ -192,13 +192,18 @@ for (const p of posts) {
   escrever(`${p.slug}/capa.svg`, capaSvg(p.title, p.tags[0]))
   const assets = path.join(AQUI, 'posts', p.slug) // figuras e prints do post, na pasta com o nome do slug
   if (fs.existsSync(assets)) fs.cpSync(assets, path.join(SAIDA, p.slug), { recursive: true })
+  const abertura = p.abertura
+    ? await sharp(path.join(assets, p.abertura)).metadata()
+    : { width: 1200, height: 630 }
+  const imagemAbertura = `/blog/${p.slug}/${p.abertura || p.capa}`
+  const ajusteAbertura = p.abertura ? ` style="max-width:${abertura.width}px;margin-inline:auto"` : ''
   const relacionados = posts.filter(o => o !== p && o.tags.some(t => p.tags.includes(t))).slice(0, 3)
   const ld = JSON.stringify({ '@context': 'https://schema.org', '@type': 'BlogPosting', headline: p.title, description: p.description, datePublished: p.date, author: { '@type': 'Person', name: AUTOR }, mainEntityOfPage: `${SITE}/blog/${p.slug}/` })
   const corpo = `<main><article><div class="wrap"><div class="cab"><a class="eyebrow" href="/blog/">Blog / Diário de construção</a>
 <h1>${esc(p.title)}</h1><p class="lead">${esc(p.description)}</p>
 <div class="meta">${AUTOR} · ${dataBR(p.date)} · ${p.minutos} min de leitura</div>
 <div class="tags">${p.tags.map(t => `<a class="tag" href="/blog/tags/${slugify(t)}/">${esc(t)}</a>`).join('')}</div></div>
-<img class="capa" src="/blog/${p.slug}/${p.capa}" alt="" width="1200" height="630">
+<img class="capa" src="${esc(imagemAbertura)}" alt="${esc(p.abertura_alt || '')}" width="${abertura.width}" height="${abertura.height}"${ajusteAbertura}>
 <div class="corpo-post"><nav class="toc"><strong>Neste artigo</strong>${p.toc.map(h => `<a href="#${h.id}">${esc(h.texto)}</a>`).join('')}</nav>
 <div class="prose">${p.html}<p class="assina">Escrito por ${AUTOR}, engenheiro civil e criador do <a href="/studio/">Nardoto Studio</a>.</p></div></div></div></article>
 ${relacionados.length ? `<section class="relacionados"><div class="wrap"><h2>Continue a leitura.</h2><div class="grid" style="padding-bottom:0">${relacionados.map(card).join('')}</div></div></section>` : ''}</main>`

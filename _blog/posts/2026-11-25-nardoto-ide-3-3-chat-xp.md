@@ -3,6 +3,8 @@ title: "Nardoto IDE 3.3: o chat do MSN e as conversas em mosaico"
 description: "A versão 3.3 do Nardoto IDE traz o visual do MSN ao chat, janelas de configuração do Windows XP e uma faixa para recuperar conversas minimizadas no mosaico."
 date: 2026-11-25
 tags: ["electron", "workflow", "ia"]
+abertura: "conversa-msn.png"
+abertura_alt: "Conversa com o Claude no Nardoto IDE em tema Windows XP, com mensagens e avatares no estilo do MSN Messenger"
 ---
 
 Quem já usou o MSN Messenger reconhece a janela antes de ler o título. A foto da pessoa fica ao lado da caixa de escrever, a do interlocutor acompanha a conversa e cada fala começa com um nome. No Nardoto IDE, o interlocutor pode ser o Codex em uma aba e o Mark-I em outra. O tema Windows XP da versão 3.3 leva esse desenho do Studio para o editor e usa o espaço reservado ao contato para mostrar qual IA está respondendo.
