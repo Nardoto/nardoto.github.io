@@ -36,6 +36,7 @@ const TEXTOS = {
     baixar: 'Baixar o Studio', erro: 'Não foi possível concluir. Tente de novo.',
     erroLogin: 'Não foi possível entrar com o Google.', vazio: 'Ainda não há avaliações. Seja a primeira pessoa a avaliar.',
     carregando: 'Carregando avaliações...', verificado: 'Conta verificada',
+    verMais: 'Ver completo', verMenos: 'Ver menos',
     total: n => n === 1 ? '1 avaliação' : `${n} avaliações`, caracteres: n => `${n}/${MAX}`
   },
   en: {
@@ -51,6 +52,7 @@ const TEXTOS = {
     baixar: 'Download Studio', erro: 'Something went wrong. Please try again.',
     erroLogin: 'Couldn’t sign in with Google.', vazio: 'No reviews yet. Be the first to leave one.',
     carregando: 'Loading reviews...', verificado: 'Verified account',
+    verMais: 'Read full review', verMenos: 'Show less',
     total: n => n === 1 ? '1 review' : `${n} reviews`, caracteres: n => `${n}/${MAX}`
   }
 }
@@ -143,6 +145,7 @@ function renderLista () {
         <span>${esc(dataCurta(a.atualizadoEm))}</span></div></div>
       </div>
       <p>${esc(textoNoIdioma(a))}</p>
+      <button type="button" class="av-ver-mais" aria-expanded="false" hidden>${esc(t('verMais'))}</button>
       <div class="av-item-meta" style="margin-top:10px"><span class="av-selo">${esc(t('verificado'))}</span>
         ${minhaCard ? `<button type="button" class="av-editar" id="av-editar">${esc(t(editando ? 'cancelar' : 'editar'))}</button>` : ''}</div>
     </article>`
@@ -158,7 +161,33 @@ function renderLista () {
   }
   lista.innerHTML = html
   if (mine) $('av-editar').onclick = alternarEdicao
+  ativarVerMais(lista)
 }
+
+function ativarVerMais (lista) {
+  const medir = () => {
+    lista.querySelectorAll('.av-item').forEach(item => {
+      const p = item.querySelector('p')
+      const btn = item.querySelector('.av-ver-mais')
+      if (!p || !btn || item.classList.contains('expandido')) return
+      btn.hidden = p.scrollHeight <= p.clientHeight + 2
+    })
+  }
+  requestAnimationFrame(medir)
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(medir)
+}
+
+$('av-lista').addEventListener('click', e => {
+  const btn = e.target.closest('.av-ver-mais')
+  if (!btn) return
+  const item = btn.closest('.av-item')
+  if (!item) return
+  const aberto = item.classList.toggle('expandido')
+  btn.textContent = t(aberto ? 'verMenos' : 'verMais')
+  btn.setAttribute('aria-expanded', String(aberto))
+  const trilho = item.closest('.av-trilho')
+  if (trilho) trilho.classList.toggle('pausado', Boolean(trilho.querySelector('.av-item.expandido')))
+})
 
 function alternarEdicao () {
   editando = !editando

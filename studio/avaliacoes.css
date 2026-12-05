@@ -77,10 +77,17 @@
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
   mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
 }
-.av-faixa { display: flex; gap: 14px; width: max-content; animation: av-rolar var(--duracao, 40s) linear infinite; }
-.av-trilho:hover .av-faixa { animation-play-state: paused; }
-.av-faixa .av-item { width: 300px; flex-shrink: 0; }
+.av-faixa { display: flex; align-items: flex-start; gap: 14px; width: max-content; animation: av-rolar var(--duracao, 40s) linear infinite; }
+.av-trilho:hover .av-faixa, .av-trilho.pausado .av-faixa { animation-play-state: paused; }
+.av-faixa .av-item { width: 320px; flex-shrink: 0; display: flex; flex-direction: column; }
 .av-faixa .av-item p { display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden; }
+.av-faixa .av-item.expandido p { display: block; -webkit-line-clamp: unset; overflow: visible; }
+.av-ver-mais {
+  align-self: flex-start; margin-top: 6px; padding: 0; border: 0; background: none;
+  color: var(--primary-hover); font: 600 12px 'Inter', sans-serif; cursor: pointer;
+}
+.av-ver-mais:hover { text-decoration: underline; }
+.av-ver-mais[hidden] { display: none; }
 @keyframes av-rolar { to { transform: translateX(calc(-50% - 7px)); } }
 @media (prefers-reduced-motion: reduce) {
   .av-trilho { overflow-x: auto; }
