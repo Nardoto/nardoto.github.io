@@ -20,34 +20,12 @@
 <link rel="stylesheet" href="studio/avaliacoes.css?v=5">
 <script defer src="js/mac-download-link.js"></script>
 <script defer src="js/download-studio.js"></script>
+<link rel="stylesheet" href="liquid-glass.css">
 <style>
 /* Home do nardoto.com.br — tema Liquid Glass Clear (mesmo padrão do Studio, IDE e labs.nardoto.com.br/ide.html) */
-:root{
-  --primary:#E85A2A;
-  --primary-hover:#F07040;
-  --primary-light:#F59B73;
-  --on-primary:#FFFFFF;
-  --text-primary:#F5F5F7;
-  --text-secondary:#C7C7CC;
-  --text-muted:#8E8E93;
-  --luz-quente:232, 90, 42;
-  --base:28, 28, 30;
-  --superficie:58, 58, 60;
-  /* Vidro "Clear": quase sem película, a forma vem do fio de luz na borda */
-  --vidro:linear-gradient(160deg, rgba(255, 255, 255, .05), rgba(255, 255, 255, 0) 55%, rgba(255, 255, 255, .03));
-  --relevo:inset 0 1px 0 rgba(255, 255, 255, .28),
-    inset 0 -1px 0 rgba(255, 255, 255, .08),
-    inset 1px 0 0 rgba(255, 255, 255, .10), inset -1px 0 0 rgba(255, 255, 255, .06),
-    0 8px 24px rgba(0, 0, 0, .16);
-  /* Transparente de verdade: quase sem desfoque; quem desenha a peça é a lente na borda */
-  --desfoque:blur(1.5px) saturate(160%) brightness(1.06);
-  --raio:18px;
-}
 *{box-sizing:border-box}
 html{background:#1C1C1E;color-scheme:dark;scroll-behavior:smooth;scroll-padding-top:90px}
 body{margin:0;color:var(--text-primary);font:16px/1.6 'Inter',system-ui,sans-serif;-webkit-font-smoothing:antialiased;position:relative;min-height:100vh}
-/* Fundo "Concreto suave", o mesmo papel de parede neutro do app */
-body::before{content:'';position:fixed;inset:0;background:linear-gradient(rgba(0,0,0,.28),rgba(0,0,0,.40)),url('concreto.webp') center / cover no-repeat,#1C1C1E;pointer-events:none;z-index:0}
 body > *:not(.telao){position:relative;z-index:1}
 a{color:inherit;text-decoration:none}
 h1,h2,h3{margin:0;font-weight:700;letter-spacing:-.03em}
@@ -249,10 +227,6 @@ footer{padding:48px 0 32px;border-top:1px solid rgba(255,255,255,.08)}
 .mapa li a:hover{color:var(--text-primary)}
 .copy{margin-top:40px;color:var(--text-muted);font-size:.8rem;text-align:center}
 
-/* Sem desfoque disponível: vidro mais denso para o texto continuar legível */
-@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
-  :root{--vidro:linear-gradient(145deg,rgba(var(--superficie),.92),rgba(var(--base),.9))}
-}
 
 @media (max-width:960px){
   .nav .menu{display:none}
@@ -608,77 +582,8 @@ function irDoHash() {
 addEventListener('hashchange', irDoHash);
 irDoHash();
 
-// Lente do tema Líquido (mesma técnica do Studio e do ide.html):
-// cada peça de vidro ganha um filtro SVG do tamanho dela; a borda puxa o fundo para dentro e o centro fica plano.
-(function () {
-  var ua = navigator.userAgent;
-  if (!/Chrome\//.test(ua) || /Firefox|FxiOS/.test(ua)) return;
-  if (matchMedia('(prefers-reduced-transparency: reduce)').matches) return;
-  var NS = 'http://www.w3.org/2000/svg';
-  var BORDA = 28, FORCA = 0.40;
-  var svg = document.createElementNS(NS, 'svg');
-  svg.setAttribute('aria-hidden', 'true');
-  svg.style.cssText = 'position:absolute;width:0;height:0;pointer-events:none';
-  var defs = svg.appendChild(document.createElementNS(NS, 'defs'));
-  document.body.appendChild(svg);
-  var mapas = {}, contador = 0;
-
-  function no(tag, attrs) {
-    var el = document.createElementNS(NS, tag);
-    for (var k in attrs) el.setAttribute(k, attrs[k]);
-    return el;
-  }
-  function suave(a, b, t) { t = Math.max(0, Math.min(1, (t - a) / (b - a))); return t * t * (3 - 2 * t); }
-
-  function gerarMapa(w, h, raio) {
-    var chave = Math.round(w / 4) + ':' + Math.round(h / 4) + ':' + raio;
-    if (mapas[chave]) return mapas[chave];
-    var fator = Math.min(1, 512 / Math.max(w, h));
-    var pw = Math.max(1, Math.ceil(w * fator)), ph = Math.max(1, Math.ceil(h * fator));
-    var canvas = document.createElement('canvas'); canvas.width = pw; canvas.height = ph;
-    var ctx = canvas.getContext('2d'), img = ctx.createImageData(pw, ph);
-    var r = Math.min(raio, w / 2, h / 2), dx = new Float32Array(pw * ph), dy = new Float32Array(pw * ph), maior = 1e-6;
-    for (var y = 0; y < ph; y++) for (var x = 0; x < pw; x++) {
-      var px = (x + 0.5) / fator - w / 2, py = (y + 0.5) / fator - h / 2;
-      var qx = Math.abs(px) - (w / 2 - r), qy = Math.abs(py) - (h / 2 - r);
-      var dentro = -(Math.hypot(Math.max(qx, 0), Math.max(qy, 0)) + Math.min(Math.max(qx, qy), 0) - r);
-      var f = 1 - suave(0, BORDA, dentro), k = FORCA * f * f, i = y * pw + x;
-      dx[i] = -px * k; dy[i] = -py * k;
-      maior = Math.max(maior, Math.abs(dx[i]), Math.abs(dy[i]));
-    }
-    for (var j = 0; j < pw * ph; j++) {
-      img.data[j * 4] = 128 + dx[j] / maior * 127; img.data[j * 4 + 1] = 128 + dy[j] / maior * 127;
-      img.data[j * 4 + 2] = 128; img.data[j * 4 + 3] = 255;
-    }
-    ctx.putImageData(img, 0, 0);
-    return (mapas[chave] = { url: canvas.toDataURL('image/png'), escala: maior * 2 });
-  }
-
-  function aplicar(el) {
-    var w = el.offsetWidth, h = el.offsetHeight;
-    if (!w || !h) return;
-    var raio = parseFloat(getComputedStyle(el).borderTopLeftRadius) || 0;
-    var mapa = gerarMapa(w, h, raio);
-    var id = el.dataset.lente || (el.dataset.lente = 'lente-' + (++contador));
-    var filtro = no('filter', { id: id, filterUnits: 'userSpaceOnUse', x: 0, y: 0, width: w, height: h, 'color-interpolation-filters': 'sRGB' });
-    filtro.append(
-      no('feImage', { href: mapa.url, x: 0, y: 0, width: w, height: h, preserveAspectRatio: 'none', result: 'bruto' }),
-      no('feGaussianBlur', { in: 'bruto', stdDeviation: 1.3, edgeMode: 'duplicate', result: 'mapa' }),
-      no('feDisplacementMap', { in: 'SourceGraphic', in2: 'mapa', scale: mapa.escala.toFixed(2), xChannelSelector: 'R', yChannelSelector: 'G', result: 'desviado' }),
-      no('feGaussianBlur', { in: 'desviado', stdDeviation: 0.55 })
-    );
-    var antigo = document.getElementById(id);
-    if (antigo) antigo.replaceWith(filtro); else defs.appendChild(filtro);
-    el.style.setProperty('--lente', 'url(#' + id + ')');
-  }
-
-  var seletor = '.nav, .hub-box, .app, .plano, .bloco, .princ, .faq, .cta-box, .av-trava, .av-form';
-  var observador = new ResizeObserver(function (lista) {
-    lista.forEach(function (item) { try { aplicar(item.target); } catch (e) {} });
-  });
-  document.querySelectorAll(seletor).forEach(function (el) { observador.observe(el); });
-})();
 </script>
+<script src="js/liquid-glass.js" data-superficies=".nav, .hub-box, .app, .plano, .bloco, .princ, .faq, .cta-box, .av-trava, .av-form"></script>
 <script type="module" src="studio/avaliacoes.js?v=5"></script>
 </body>
 </html>

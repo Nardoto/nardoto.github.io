@@ -1,0 +1,29 @@
+/* Liquid Glass Clear da Nardoto */
+:root{
+  --primary:#E85A2A;
+  --primary-hover:#F07040;
+  --primary-light:#F59B73;
+  --on-primary:#FFFFFF;
+  --text-primary:#F5F5F7;
+  --text-secondary:#C7C7CC;
+  --text-muted:#8E8E93;
+  --luz-quente:232, 90, 42;
+  --base:28, 28, 30;
+  --superficie:58, 58, 60;
+  /* Vidro "Clear": quase sem película, a forma vem do fio de luz na borda */
+  --vidro:linear-gradient(160deg, rgba(255, 255, 255, .05), rgba(255, 255, 255, 0) 55%, rgba(255, 255, 255, .03));
+  --relevo:inset 0 1px 0 rgba(255, 255, 255, .28),
+    inset 0 -1px 0 rgba(255, 255, 255, .08),
+    inset 1px 0 0 rgba(255, 255, 255, .10), inset -1px 0 0 rgba(255, 255, 255, .06),
+    0 8px 24px rgba(0, 0, 0, .16);
+  /* Transparente de verdade: quase sem desfoque; quem desenha a peça é a lente na borda */
+  --desfoque:blur(1.5px) saturate(160%) brightness(1.06);
+  --raio:18px;
+}
+
+body::before{content:'';position:fixed;inset:0;background:linear-gradient(rgba(0,0,0,.28),rgba(0,0,0,.40)),url('concreto.webp') center / cover no-repeat,#1C1C1E;pointer-events:none;z-index:0}
+
+/* Sem desfoque disponível: vidro mais denso para o texto continuar legível */
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  :root{--vidro:linear-gradient(145deg,rgba(var(--superficie),.92),rgba(var(--base),.9))}
+}
