@@ -137,8 +137,8 @@ function renderLista () {
   $('av-media').parentElement.style.display = total ? '' : 'none'
   if (!total) { lista.innerHTML = `<p class="av-vazio">${esc(t('vazio'))}</p>`; return }
   const meuId = usuario && minha ? usuario.uid : null
-  const card = (a, minhaCard = false) => `
-    <article class="av-item"${minhaCard ? '' : ' aria-hidden="__copia__"'}>
+  const card = (a, copia) => `
+    <article class="av-item"${copia ? ' aria-hidden="true"' : ''}>
       <div class="av-item-topo">${avatar(a.foto, a.nome)}
         <div><div class="av-item-nome">${esc(a.nome)}</div>
         <div class="av-item-meta"><span class="av-estrelas" aria-label="${a.nota}/5">${estrelas(a.nota)}</span>
@@ -147,20 +147,13 @@ function renderLista () {
       <p>${esc(textoNoIdioma(a))}</p>
       <button type="button" class="av-ver-mais" aria-expanded="false" hidden>${esc(t('verMais'))}</button>
       <div class="av-item-meta" style="margin-top:10px"><span class="av-selo">${esc(t('verificado'))}</span>
-        ${minhaCard ? `<button type="button" class="av-editar" id="av-editar">${esc(t(editando ? 'cancelar' : 'editar'))}</button>` : ''}</div>
+        ${meuId && a.id === meuId ? `<button type="button" class="av-editar"${copia ? ' tabindex="-1"' : ''}>${esc(t(editando ? 'cancelar' : 'editar'))}</button>` : ''}</div>
     </article>`
-  // A própria avaliação fica parada no topo (com o Editar); as dos outros passam no carrossel.
-  const mine = meuId && avaliacoes.find(a => a.id === meuId)
-  const outras = avaliacoes.filter(a => a.id !== meuId)
-  const cards = copia => outras.map(a => card(a).replace('aria-hidden="__copia__"', copia ? 'aria-hidden="true"' : '')).join('')
-  let html = mine ? `<div class="av-minha">${card(mine, true)}</div>` : ''
-  if (outras.length >= 3) {
-    html += `<div class="av-trilho"><div class="av-faixa" style="--duracao:${outras.length * 7}s">${cards(false)}${cards(true)}</div></div>`
-  } else if (outras.length) {
-    html += `<div class="av-grade">${cards(false)}</div>`
-  }
-  lista.innerHTML = html
-  if (mine) $('av-editar').onclick = alternarEdicao
+  const cards = copia => avaliacoes.map(a => card(a, copia)).join('')
+  lista.innerHTML = total >= 3
+    ? `<div class="av-trilho"><div class="av-faixa" style="--duracao:${total * 7}s">${cards(false)}${cards(true)}</div></div>`
+    : `<div class="av-grade">${cards(false)}</div>`
+  lista.querySelectorAll('.av-editar').forEach(btn => { btn.onclick = alternarEdicao })
   ativarVerMais(lista)
 }
 
