@@ -1,0 +1,110 @@
+/* Tema da vitrine nos documentos públicos que mantêm seus próprios controles. */
+@font-face {
+  font-family: Nardoto Inter;
+  src: url('./media/inter.woff2') format('woff2');
+  font-weight: 400 800;
+  font-display: swap;
+}
+
+body.vitrine-integrada {
+  --vitrine-fundo: #1c1c1e;
+  --vitrine-superficie: #242426;
+  --vitrine-relevo: #2c292b;
+  --vitrine-texto: #f9f7f5;
+  --vitrine-secundario: #c5c0bd;
+  --vitrine-linha: #ffffff1c;
+  --vitrine-acao: #e85a2a;
+  --vitrine-foco: #ffab8c;
+  --vitrine-cabecalho: #211e1de8;
+  --vitrine-fonte: 'Nardoto Inter', system-ui, sans-serif;
+  --vitrine-luz: radial-gradient(ellipse 60rem 29rem at 50% 2rem, #473029 0%, #252222 64%, transparent 100%);
+  --bg: var(--vitrine-fundo);
+  --bg-alt: var(--vitrine-superficie);
+  --bg-dark: var(--vitrine-fundo);
+  --bg-dark-alt: var(--vitrine-superficie);
+  --bg-card: var(--vitrine-superficie);
+  --bg-card-hover: var(--vitrine-relevo);
+  --bg-elevated: var(--vitrine-relevo);
+  --card-dark: var(--vitrine-relevo);
+  --card-soft: var(--vitrine-superficie);
+  --card: var(--vitrine-superficie);
+  --card-2: var(--vitrine-relevo);
+  --fundo: var(--vitrine-fundo);
+  --border-light: var(--vitrine-linha);
+  --text-primary: var(--vitrine-texto);
+  --text-secondary: var(--vitrine-secundario);
+  --text-muted: var(--vitrine-secundario);
+  --texto-2: var(--vitrine-secundario);
+  --texto-3: var(--vitrine-secundario);
+  --txt2: var(--vitrine-secundario);
+  --muted: var(--vitrine-secundario);
+  --primary: var(--vitrine-acao);
+  --laranja: var(--vitrine-acao);
+  --gradient-primary: linear-gradient(140deg, #e85a2a, #f2764c);
+  background: var(--vitrine-luz), var(--vitrine-fundo);
+  font-family: var(--vitrine-fonte);
+}
+
+body.vitrine-integrada:is(.vitrine-studio, .vitrine-flow, .vitrine-editor, .vitrine-lite, .vitrine-cast, .vitrine-blog) {
+  color: var(--vitrine-texto);
+}
+
+body.vitrine-integrada.vitrine-studio::before {
+  background: url('/concreto.webp') center top / cover no-repeat;
+  opacity: .12;
+  mask-image: linear-gradient(#000, transparent 85%);
+}
+
+body.vitrine-integrada :is(.hero h1, .hero h2, .hero-intro h1, .page-header h1, .post h1, .article h1, .titulo-secao h2) {
+  font-family: var(--vitrine-fonte);
+  font-weight: 750;
+  letter-spacing: -.04em;
+  text-wrap: balance;
+}
+
+body.vitrine-integrada :is(.hero h1, .hero h2, .hero-intro h1, .page-header h1) {
+  background: none;
+  color: var(--vitrine-texto);
+  -webkit-text-fill-color: currentColor;
+}
+
+body.vitrine-integrada :is(.hero h1 > em, .hero h1 > span, .hero-intro h1 > em, .hero-intro h1 > span) {
+  -webkit-text-fill-color: currentColor;
+}
+
+body.vitrine-integrada :is(a, button, summary, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--vitrine-foco);
+  outline-offset: 4px;
+}
+
+body.vitrine-integrada > :is(.topo, .nav, .navbar),
+body.vitrine-studio > nav {
+  background: var(--vitrine-cabecalho);
+  border-bottom: 1px solid var(--vitrine-linha);
+  backdrop-filter: blur(18px);
+}
+
+body.vitrine-integrada :is(.btn-primary, .subscribe, .btn-laranja) {
+  border-radius: 11px;
+  background: var(--vitrine-acao);
+  color: #1e0d05;
+  box-shadow: inset 0 1px #ffffff57, 0 8px 23px #12080050;
+}
+
+body.vitrine-integrada :is(.btn-primary, .subscribe, .btn-laranja):hover { background: #fb7548; }
+body.vitrine-integrada :is(.btn-secondary, .btn-outline, .btn-soft) { border-radius: 11px; }
+body.vitrine-integrada :is(.pricing-card, .feature-card, .faq-item) { border-color: var(--vitrine-linha); }
+
+body.vitrine-flow .hero::before,
+body.vitrine-cast::before { opacity: .18; }
+
+/* Mantém o brilho decorativo do CTA dentro da seção. */
+body.vitrine-flow .cta::before { inset-inline: 0; width: 100%; transform: none; }
+
+body.vitrine-blog :is(.hero h1, .post h1) { font-weight: 750; }
+body.vitrine-blog .card { border: 1px solid var(--vitrine-linha); }
+body.vitrine-blog .card:hover { border-color: #ec98734b; }
+body.vitrine-blog :is(.article, .post) :is(h1, h2, h3) {
+  font-family: var(--vitrine-fonte);
+  letter-spacing: -.028em;
+}
