@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 470" role="img" aria-labelledby="t" font-family="Inter,'Segoe UI',Arial,sans-serif"><title id="t">O limite do mês é conferido antes do turno e vale também durante ele</title>
+<defs><marker id="m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#E85A2A"/></marker></defs>
+<rect width="1200" height="470" rx="18" fill="#141414"/>
+<text x="50" y="58" fill="#fff" font-size="26" font-weight="700">O limite vale antes e durante o trabalho</text>
+<rect x="50" y="110" width="290" height="130" rx="14" fill="#1A1A1A"/><text x="74" y="152" fill="#fff" font-size="21" font-weight="600">Você faz um pedido</text><text x="74" y="184" fill="#B4B9C2" font-size="18">O Studio soma o gasto</text><text x="74" y="210" fill="#B4B9C2" font-size="18">do mês até aqui</text>
+<rect x="455" y="110" width="290" height="130" rx="14" fill="#2A1710"/><text x="479" y="152" fill="#FF8A5C" font-size="21" font-weight="600">Ainda cabe no limite?</text><text x="479" y="184" fill="#B4B9C2" font-size="18">Compara o gasto com</text><text x="479" y="210" fill="#B4B9C2" font-size="18">o limite definido</text>
+<rect x="860" y="110" width="290" height="130" rx="14" fill="#1A1A1A"/><text x="884" y="152" fill="#fff" font-size="21" font-weight="600">O Claude trabalha</text><text x="884" y="184" fill="#B4B9C2" font-size="18">Recebe como teto o que</text><text x="884" y="210" fill="#B4B9C2" font-size="18">resta do mês</text>
+<rect x="455" y="310" width="290" height="110" rx="14" fill="#1A1A1A"/><text x="479" y="352" fill="#fff" font-size="21" font-weight="600">O turno nem começa</text><text x="479" y="384" fill="#B4B9C2" font-size="18">Aviso com o limite</text>
+<rect x="860" y="310" width="290" height="110" rx="14" fill="#1A1A1A"/><text x="884" y="352" fill="#fff" font-size="21" font-weight="600">Fim do turno</text><text x="884" y="384" fill="#B4B9C2" font-size="18">O custo entra na soma</text>
+<g fill="none" stroke="#E85A2A" stroke-width="3"><path d="M340 175H451" marker-end="url(#m)"/><path d="M745 175H856" marker-end="url(#m)"/><path d="M600 240V306" marker-end="url(#m)"/><path d="M1005 240V306" marker-end="url(#m)"/></g>
+<text x="782" y="162" fill="#FF8A5C" font-size="18">sim</text><text x="614" y="280" fill="#FF8A5C" font-size="18">não</text><text x="1019" y="280" fill="#FF8A5C" font-size="18">ao terminar</text>
+</svg>

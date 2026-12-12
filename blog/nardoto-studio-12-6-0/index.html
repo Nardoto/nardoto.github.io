@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="UTF-8">
+<script>if(!/^(localhost|127.0.0.1)$/.test(location.hostname)){var g=document.createElement('script');g.async=true;g.src='https://www.googletagmanager.com/gtag/js?id=G-WSY9CWHH19';document.head.appendChild(g);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config','G-WSY9CWHH19')}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Studio 12.6: sua chave de API com teto de gasto | Blog do Nardoto Studio</title><meta name="description" content="O Nardoto Studio 12.6 aceita sua chave de API no Claude e no Codex, soma o gasto do mês no Claude, para no limite e mostra suas vozes clonadas da AI33.">
+<link rel="canonical" href="https://nardoto.com.br/blog/nardoto-studio-12-6-0/"><meta property="og:type" content="article"><meta property="og:url" content="https://nardoto.com.br/blog/nardoto-studio-12-6-0/">
+<meta property="og:title" content="Studio 12.6: sua chave de API com teto de gasto | Blog do Nardoto Studio"><meta property="og:description" content="O Nardoto Studio 12.6 aceita sua chave de API no Claude e no Codex, soma o gasto do mês no Claude, para no limite e mostra suas vozes clonadas da AI33."><meta property="og:image" content="https://nardoto.com.br/blog/nardoto-studio-12-6-0/capa.jpg">
+<link rel="icon" type="image/png" href="/favicon.png"><meta name="theme-color" content="#E85A2A">
+<link rel="alternate" type="application/rss+xml" title="Blog do Nardoto" href="/blog/feed.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/blog/blog.css"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Studio 12.6: sua chave de API com teto de gasto","description":"O Nardoto Studio 12.6 aceita sua chave de API no Claude e no Codex, soma o gasto do mês no Claude, para no limite e mostra suas vozes clonadas da AI33.","datePublished":"2026-12-12","author":{"@type":"Person","name":"Tharcisio Nardoto"},"mainEntityOfPage":"https://nardoto.com.br/blog/nardoto-studio-12-6-0/"}</script><link rel="stylesheet" href="/vitrine/legado.css"></head><body class="vitrine-integrada vitrine-blog">
+<header class="topo"><div class="wrap"><a class="marca" href="/"><img src="/favicon.png" alt="">Nardoto</a>
+<nav class="nav"><a href="/">Apps</a><a href="/studio/">Studio</a><a href="/blog/" class="on">Blog</a></nav></div></header>
+<main><article><div class="wrap"><div class="cab"><a class="eyebrow" href="/blog/">Blog / Diário de construção</a>
+<h1>Studio 12.6: sua chave de API com teto de gasto</h1><p class="lead">O Nardoto Studio 12.6 aceita sua chave de API no Claude e no Codex, soma o gasto do mês no Claude, para no limite e mostra suas vozes clonadas da AI33.</p>
+<div class="meta">Tharcisio Nardoto · 12 dez. 2026 · 5 min de leitura</div>
+<div class="tags"><a class="tag" href="/blog/tags/ia/">ia</a><a class="tag" href="/blog/tags/electron/">electron</a><a class="tag" href="/blog/tags/bugs/">bugs</a></div></div>
+<img class="capa" src="/blog/nardoto-studio-12-6-0/capa.jpg" alt="" width="1200" height="630">
+<div class="corpo-post"><nav class="toc"><strong>Neste artigo</strong><a href="#a-chave-fica-embaixo-de-cada-ia">A chave fica embaixo de cada IA</a><a href="#como-o-gasto-e-contado">Como o gasto é contado</a><a href="#o-saldo-que-a-api-nao-conta">O saldo que a API não conta</a><a href="#por-que-so-apareciam-95-vozes">Por que só apareciam 95 vozes</a><a href="#o-que-foi-testado-e-o-que-nao-foi">O que foi testado, e o que não foi</a></nav>
+<div class="prose"><p>Quem usa o Claude dentro do Nardoto Studio costuma entrar com a assinatura: paga um valor fixo e trabalha até bater na cota. A versão 12.6.0 abre um segundo caminho, a chave de API, em que cada pedido é cobrado pelo que consumiu. Liberar o campo para colar a chave era a parte fácil. O trabalho foi impedir que alguém descobrisse o gasto só quando o crédito acabasse.</p>
+<p>A outra novidade é um conserto que mudou de tamanho no caminho: a lista de vozes da AI33 mostrava 95 vozes de uma biblioteca com cerca de 25 mil.</p>
+<p>Três termos que aparecem no texto:</p>
+<ul>
+<li><strong>Chave de API</strong> é uma senha comprida que identifica a sua conta para programas. Quem tem a chave gasta o seu crédito.</li>
+<li><strong>Turno</strong> é uma ida e volta no chat: você pede, a IA trabalha e responde.</li>
+<li><strong>Processo</strong> é um programa em execução. O Claude Code roda como um processo separado, que o Studio abre e conversa com ele.</li>
+</ul>
+<h2 id="a-chave-fica-embaixo-de-cada-ia">A chave fica embaixo de cada IA</h2>
+<p>Em Configurações, na lista de IAs, o Claude e o Codex ganharam o botão <strong>Usar chave de API</strong>. Depois de salva, a chave convive com a assinatura, e um seletor troca de uma para a outra sem apagar nada.</p>
+<figure><a href="chave-claude.png" target="_blank" rel="noopener"><img src="chave-claude.png" alt="Linha do Claude nas Configurações, com a chave salva, o seletor entre assinatura e chave, o gasto do mês, o saldo e o limite" loading="lazy"></a><figcaption>Figura 1. O Claude usando a chave. Esta é uma chave de teste, sem gasto nenhum.</figcaption></figure><p>Antes de guardar, o Studio confere a chave pedindo a lista de modelos do provedor, uma consulta que não gasta crédito. Chave recusada não é salva, e falta de internet também não vira chave salva por engano. Depois disso a tela nunca mais recebe a chave inteira: só os quatro últimos caracteres.</p>
+<h2 id="como-o-gasto-e-contado">Como o gasto é contado</h2>
+<p>O Claude Code informa, no fim de cada turno, quanto aquele trabalho custou em dólar. O Studio soma esse valor no mês. Quem salva a primeira chave do Claude já começa com um limite de US$ 20 por mês, que pode ser trocado ou retirado.</p>
+<p>O limite age em dois momentos:</p>
+<figure><a href="teto.svg" target="_blank" rel="noopener"><img src="teto.svg" alt="Antes do turno o Studio compara o gasto com o limite; durante o turno, o Claude Code recebe como teto o que resta do mês" loading="lazy"></a><figcaption>Figura 2. O limite é conferido antes do turno e também vale dentro dele.</figcaption></figure><p>Conferir só antes não bastaria. Uma tarefa longa pode começar com o mês quase no fim do limite e gastar muito além dele. Por isso o que resta do mês vai junto quando o processo é aberto, na opção <code>--max-budget-usd</code> do Claude Code, e ele mesmo interrompe a tarefa.</p>
+<p>Dois detalhes deram trabalho:</p>
+<ul>
+<li><strong>O custo chega acumulado.</strong> Numa conversa longa, o valor informado é o total da sessão, e não o do último turno. Somar direto contaria o começo da conversa várias vezes. O Studio guarda o último total e soma só a diferença.</li>
+<li><strong>Quem paga é decidido na abertura.</strong> Se a pessoa troca para a assinatura enquanto uma tarefa roda com a chave, aquele processo continua cobrando da chave. O Studio marca isso ao abrir o processo, para o gasto cair no lugar certo.</li>
+</ul>
+<h2 id="o-saldo-que-a-api-nao-conta">O saldo que a API não conta</h2>
+<p>O plano era mostrar também quanto resta do crédito. A Anthropic não informa o saldo a programas, só na página de cobrança. A saída foi um campo em que a pessoa copia o valor de lá, e o Studio desconta o que gastar dali em diante.</p>
+<p>É uma estimativa, e a tela diz isso. Gastos feitos com a mesma conta em outro programa não entram, e um turno encerrado à força pode não ter informado o próprio custo. O número oficial continua sendo o do provedor. No Codex, por enquanto, há a chave, mas não a soma do gasto.</p>
+<h2 id="por-que-so-apareciam-95-vozes">Por que só apareciam 95 vozes</h2>
+<p>No passo da voz do Criar Vídeo, quem usava a própria chave da AI33 via uma lista curta e não encontrava as vozes que tinha clonado.</p>
+<p>A biblioteca vem em páginas, como um catálogo. O código esperava que cada página trouxesse o marcador da próxima, um campo chamado <code>last_sort_id</code>. A AI33 devolve esse campo vazio. O Studio lia a primeira página, não achava o marcador e concluía que a lista tinha terminado. Nenhum erro aparecia, porque para o programa estava tudo certo.</p>
+<p>Trocar o marcador pelo número da página resolvia metade. Ao baixar tudo em sequência, a AI33 passou a recusar os pedidos depois de umas 15 páginas, com o aviso de excesso (o código 429). A biblioteca inteira passaria de 200 páginas.</p>
+<p>Então o Studio deixou de tentar baixar tudo:</p>
+<table>
+<thead>
+<tr>
+<th>Situação</th>
+<th>O que acontece agora</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Abrir a lista</td>
+<td>Vêm os seus clones, suas vozes pessoais, as do MiniMax, Vbee e Fish, e a primeira página da biblioteca pública</td>
+</tr>
+<tr>
+<td>Rolar até o fim</td>
+<td>Chega a próxima página</td>
+</tr>
+<tr>
+<td>Digitar 3 letras ou mais</td>
+<td>A busca roda na AI33, sobre a biblioteca inteira</td>
+</tr>
+<tr>
+<td>Uma das bibliotecas extras falhar</td>
+<td>As outras aparecem mesmo assim</td>
+</tr>
+</tbody>
+</table>
+<p>Os clones ficam em primeiro lugar e têm um filtro próprio, porque costumam ser a voz do canal da pessoa.</p>
+<h2 id="o-que-foi-testado-e-o-que-nao-foi">O que foi testado, e o que não foi</h2>
+<table>
+<thead>
+<tr>
+<th>Medida</th>
+<th>Resultado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Testes que passaram antes do instalador</td>
+<td>10.361</td>
+</tr>
+<tr>
+<td>Testes que falharam</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Tempo da suíte</td>
+<td>cerca de 22 minutos</td>
+</tr>
+<tr>
+<td>Código do aplicativo alterado desde a 12.5.2</td>
+<td>23 arquivos</td>
+</tr>
+</tbody>
+</table>
+<p>Depois do instalador pronto, abri o aplicativo num perfil vazio e passei pela tela da chave: recusa, troca para a assinatura, remoção. A lista de vozes ficou fora desse ensaio. Ela foi conferida por testes com respostas simuladas da AI33, que cobrem a ordem dos clones, a busca e a narração com voz clonada.</p>
+<p>A lição que levo é a da lista de vozes. Um catálogo que para no meio sem erro é pior do que um que quebra, porque ninguém avisa. Quando uma lista vem em páginas, vale comparar o total recebido com o total que o serviço diz ter.</p>
+<p>A 12.6.0 saiu primeiro para Windows, e quem já usa o Studio recebe a atualização sozinho. O instalador está na <a href="https://github.com/LoopLess-nardoto/nardoto-studio-releases/releases/tag/v12.6.0" target="_blank" rel="noopener">página da versão</a>. Para entender como várias IAs convivem no mesmo chat, leia <a href="/blog/cinco-ias-num-chat-so/">Cinco IAs num chat só</a>.</p>
+<p class="assina">Escrito por Tharcisio Nardoto, engenheiro civil e criador do <a href="/studio/">Nardoto Studio</a>.</p></div></div></div></article>
+<section class="relacionados"><div class="wrap"><h2>Continue a leitura.</h2><div class="grid" style="padding-bottom:0"><a class="card" href="/blog/nardoto-ide-3-5-2/"><img src="/blog/nardoto-ide-3-5-2/capa.jpg" alt="" loading="lazy" width="1200" height="630">
+<div class="corpo"><span class="meta">04 dez. 2026 · 5 min de leitura</span><h2>Nardoto IDE 3.5.2: modelos da sua chave e terminal solto</h2><p>A versão 3.5.2 do Nardoto IDE mostra no Mark-I os modelos da sua chave de API e deixa o terminal inteiro ir para uma janela própria, com todas as abas.</p><span class="ler">Ler artigo &rarr;</span></div></a><a class="card" href="/blog/nardoto-ide-3-3-chat-xp/"><img src="/blog/nardoto-ide-3-3-chat-xp/capa.jpg" alt="" loading="lazy" width="1200" height="630">
+<div class="corpo"><span class="meta">25 nov. 2026 · 4 min de leitura</span><h2>Nardoto IDE 3.3: o chat do MSN e as conversas em mosaico</h2><p>A versão 3.3 do Nardoto IDE traz o visual do MSN ao chat, janelas de configuração do Windows XP e uma faixa para recuperar conversas minimizadas no mosaico.</p><span class="ler">Ler artigo &rarr;</span></div></a><a class="card" href="/blog/nardoto-ide-3-0/"><img src="/blog/nardoto-ide-3-0/capa.jpg" alt="" loading="lazy" width="1200" height="630">
+<div class="corpo"><span class="meta">20 nov. 2026 · 5 min de leitura</span><h2>Nardoto IDE 3.0: vidro, temas clássicos e um chat que descansa</h2><p>A versão 3.0 do Nardoto IDE traz o tema Liquid Glass, os temas Windows XP e 2000, seis sons de fim de tarefa e uma conversa mais fácil de ler no dia a dia.</p><span class="ler">Ler artigo &rarr;</span></div></a></div></div></section></main>
+<footer><div class="wrap"><span>Blog do Nardoto Studio. Escrito por Tharcisio Nardoto.</span><span><a href="/">nardoto.com.br</a> · <a href="/blog/feed.xml">RSS</a></span></div></footer>
+</body></html>
